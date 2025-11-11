@@ -3,9 +3,13 @@ let resetBtn = document.querySelector("#reset-btn");
 let newGameBtn = document.querySelector("#new-btn");
 let msgContainer = document.querySelector(".msg-container");
 let msg = document.querySelector("#msg");
+let scoreXDisplay = document.querySelector("#scoreX");
+let scoreODisplay = document.querySelector("#scoreO");
 
 let turnO = true; //playerX, playerO
 let count = 0; //To Track Draw
+let scoreX = 0;
+let scoreO = 0;
 
 const winPatterns = [
   [0, 1, 2],
@@ -17,7 +21,15 @@ const winPatterns = [
   [3, 4, 5],
   [6, 7, 8],
 ];
-
+function updateScore(player) {
+  if (player === "X") {
+    scoreX++;
+    scoreXDisplay.textContent = scoreX;
+  } else {
+    scoreO++;
+    scoreODisplay.textContent = scoreO;
+  }
+}
 const resetGame = () => {
   turnO = true;
   count = 0;
@@ -30,10 +42,12 @@ boxes.forEach((box) => {
     if (turnO) {
       //playerO
       box.innerText = "O";
+       box.style.color = "blue";
       turnO = false;
     } else {
       //playerX
       box.innerText = "X";
+      box.style.color = "red";
       turnO = true;
     }
     box.disabled = true;
@@ -70,6 +84,7 @@ const showWinner = (winner) => {
   msg.innerText = `Congratulations, Winner is ${winner}`;
   msgContainer.classList.remove("hide");
   disableBoxes();
+  updateScore(winner); // ✅ Add this line
 };
 
 const checkWinner = () => {
